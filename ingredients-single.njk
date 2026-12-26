@@ -1,0 +1,30 @@
+---
+layout: base.njk
+pagination:
+  data: collections.ingredients
+  size: 1
+  alias: ingredientKey
+  resolve: keys
+permalink: /ingredients/{{ ingredientKey | replace(' ', '-') }}/
+---
+
+{% set ingredient = collections.ingredients[ingredientKey] %}
+
+<h1>{{ ingredient.label }}</h1>
+<p>Used in {{ ingredient.recipes | length }} {{ "recipe" if ingredient.recipes | length == 1 else "recipes" }}</p>
+
+<ul>
+  {% for recipe in ingredient.recipes %}
+    <li>
+      <a href="{{ recipe.url }}">{{ recipe.data.title }}</a>
+      {% if recipe.data.difficulty %}
+        · {{ recipe.data.difficulty }}
+      {% endif %}
+      {% if recipe.data.prep_time and recipe.data.cooking_time %}
+        · 🥣 {{ recipe.data.prep_time }} prep · 🔥 {{ recipe.data.cooking_time }} cook
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+
+<a href="/ingredients/">← All ingredients</a>
