@@ -1,20 +1,7 @@
 ---
 layout: base.njk
-title: All Recipes
+title: Tags
 permalink: /tags/
-
 ---
-<div class="title">Tags</div>
-
-<ul class="recipe-list">
-{% for name, posts in collections %}
-    {# Filter out internal 11ty collections #}
-    {% if name !== "all" and name !== "recipe" %}
-      <li>
-        <a class="recipe-items" href="/tags/{{ name | slugify }}/">
-          {{ name }} ({{ posts.length }})
-        </a>
-      </li>
-    {% endif %}
-  {% endfor %}
-</ul>
+<div id="app" data-page="tags">Loading…</div>
+<noscript>This page needs JavaScript.</noscript>

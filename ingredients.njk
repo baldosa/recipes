@@ -1,13 +1,7 @@
 ---
 layout: base.njk
 title: Browse by ingredient
+permalink: /ingredients/
 ---
-
-<div class="cloud-wrap">
-  <div class="cloud" id="cloud">
-    {% for ingredient, recipes in collections.ingredients %}
-      <a href="/ingredients/{{ ingredient }}" class="tag" style="font-size: {{ recipes.qty | fontSize }};">{{ ingredient }} ({{ recipes.qty }})</a>
-    {% endfor %}
-  </div>
-</div>
-
+<div id="app" data-page="ingredients">Loading…</div>
+<noscript>This page needs JavaScript.</noscript>
